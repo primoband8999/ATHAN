@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#174b35"><meta name="description" content="ATHAN - رفيقك إلى الصلاة">
+<link rel="manifest" href="manifest.json">
+<title>ATHAN | رفيقك إلى الصلاة</title>
+<style>
+:root{--bg:#f0f6f0;--deep:#174b35;--green:#28744e;--soft:#e1eee3;--gold:#c6a85e;--text:#183b2b;--muted:#6d8274;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--text)}
+.app{max-width:520px;min-height:100vh;margin:auto;padding:17px 15px 88px;background:linear-gradient(180deg,#174b35 0,#216342 255px,var(--bg) 255px)}
+header{display:flex;align-items:center;justify-content:space-between;color:white;padding:7px 2px 20px}
+.brand{display:flex;align-items:center;gap:10px}.brandicon{width:47px;height:47px;border:1px solid #d9c27f;border-radius:16px;display:grid;place-items:center;color:#e5cf8c;font-size:26px;background:#ffffff10}
+h1{font-size:24px;letter-spacing:2px;margin:0}.tag{font-size:11px;color:#d7e7d9;margin-top:4px}.moon{font-size:24px;color:#e5cf8c}
+.hero{position:relative;overflow:hidden;text-align:center;color:white;padding:22px 16px 20px;border:1px solid #d9c27f99;border-radius:24px;background:linear-gradient(135deg,#2c8056,#123c2b);box-shadow:0 12px 30px #123b2930}
+.hero:before,.hero:after{content:"☾";position:absolute;color:#ffffff13;font-size:80px;transform:rotate(-20deg)}.hero:before{left:13px;top:5px}.hero:after{right:15px;bottom:-20px}
+.eyebrow{font-size:12px;color:#dceade}.next{font-size:29px;font-weight:bold;margin:8px 0}.count{font-size:24px;color:#f0d995;direction:ltr;font-weight:bold}.sub{font-size:11px;color:#dceade;margin-top:8px}
+.section{display:flex;align-items:center;justify-content:space-between;margin:22px 3px 11px}.section h2{font-size:17px;margin:0}.smallbtn{border:0;border-radius:12px;background:var(--soft);color:var(--deep);padding:8px 12px;font-weight:bold}
+.card{background:white;border:1px solid #dce8de;border-radius:18px;padding:7px 13px;box-shadow:0 6px 18px #163c2410}
+.prayer{display:flex;align-items:center;justify-content:space-between;padding:13px 4px;border-bottom:1px solid #edf2ed;font-size:14px}.prayer:last-child{border:0}.pname{display:flex;align-items:center;gap:9px}.ptime{direction:ltr;color:#315d43;font-weight:bold}.active{background:#e6f2e8;border-radius:12px;padding:11px 8px;color:#17633d;font-weight:bold}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,520px);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:9px 9px calc(9px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dce8de;box-shadow:0 -5px 20px #153b2512;z-index:5}
+.tab{border:0;background:transparent;color:#718477;padding:7px 2px;border-radius:12px;font-size:11px}.tab b{display:block;font-size:19px;margin-bottom:3px}.tab.on{background:#e5f1e7;color:#17613d;font-weight:bold}
+.view{display:none}.view.on{display:block}.intro{font-size:12px;color:var(--muted);line-height:1.7;margin:10px 3px}
+.search{width:100%;border:1px solid #d8e5da;border-radius:13px;padding:12px;font:inherit;background:white;margin-bottom:10px}
+.surah{display:flex;align-items:center;justify-content:space-between;width:100%;border:1px solid #e1ebe2;border-radius:14px;background:white;padding:13px;margin:6px 0;text-align:right;color:var(--text)}
+.surah strong{color:var(--green)}.surah small{color:var(--muted)}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:8px}.back{border:0;background:var(--soft);color:var(--deep);padding:9px 12px;border-radius:10px}
+.ayahs{background:#fff;border:1px solid #dce8de;border-radius:18px;padding:17px 14px;margin-top:12px;line-height:2.3;font-size:21px;text-align:justify}
+.ayah{display:inline}.num{display:inline-grid;place-items:center;border:1px solid #c9ad65;border-radius:50%;width:27px;height:27px;font-size:12px;color:#926f24;margin:0 4px}
+.audio{width:100%;margin-top:12px;accent-color:var(--green)}.loading{text-align:center;color:var(--muted);padding:20px}
+@media(max-width:360px){.next{font-size:25px}.ayahs{font-size:18px}}
+</style></head>
+<body><main class="app">
+<header><div class="brand"><div class="brandicon">☾</div><div><h1>ATHAN</h1><div class="tag">رفيقك إلى الصلاة</div></div></div><div class="moon">☪</div></header>
+<section id="home" class="view on">
+ <div class="hero"><div class="eyebrow">الصلاة القادمة</div><div class="next" id="nextName">جاري تحميل المواقيت...</div><div class="count" id="countdown">--:--:--</div><div class="sub" id="nextHint">رفيقك إلى الصلاة</div></div>
+ <div class="section"><h2>مواقيت الصلاة</h2><button class="smallbtn" id="refresh">تحديث ↻</button></div>
+ <div class="card" id="prayers"><div class="loading">جاري تحميل المواقيت...</div></div>
+ <p class="intro">اضغط على اسم المدينة لتغيير مكان حساب المواقيت. قد تختلف النتائج حسب طريقة الحساب المعتمدة.</p>
+</section>
+<section id="quran" class="view">
+ <div class="section"><h2>📖 القرآن الكريم</h2><span class="moon" style="color:#b79a50">☾</span></div>
+ <p class="intro">المصحف كامل — اختر السورة لعرض آياتها. يلزم اتصال بالإنترنت لتحميل النص والصوت.</p>
+ <input id="search" class="search" placeholder="ابحث عن سورة..." autocomplete="off">
+ <div id="surahList" class="loading">جاري تحميل فهرس المصحف...</div>
+ <div id="reader" style="display:none"><div class="qhead"><button class="back" id="back">← السور</button><h3 id="surahTitle"></h3></div><div class="ayahs" id="ayahs"></div><audio id="recitation" class="audio" controls preload="none"></audio><p class="intro">التلاوة الصوتية تُحمّل عند توفرها من مصدر القرآن عبر الإنترنت.</p></div>
+</section>
+<section id="azkar" class="view"><div class="section"><h2>🤲 الأذكار</h2></div><div class="card"><h3>أذكار الصباح والمساء</h3><p class="intro">سنضيف مكتبة الأذكار كاملة مع عدّاد للتسبيح في المرحلة التالية.</p></div></section>
+<section id="more" class="view"><div class="section"><h2>🌙 المزيد</h2></div><div class="card"><p>🧭 اتجاه القبلة</p><hr style="border:0;border-top:1px solid #edf2ed"><p>📅 التقويم الهجري</p><hr style="border:0;border-top:1px solid #edf2ed"><p>🔔 إعدادات الأذان والتنبيهات</p></div><p class="intro">هذه الأقسام قيد التطوير.</p></section>
+</main>
+<nav class="tabs"><button class="tab on" data-view="home"><b>⌂</b>الرئيسية</button><button class="tab" data-view="quran"><b>۞</b>المصحف</button><button class="tab" data-view="azkar"><b>🤲</b>الأذكار</button><button class="tab" data-view="more"><b>☾</b>المزيد</button></nav>
+<script>
+let city="Cairo",country="Egypt",times={},tick=null,surahs=[];
+const prayers=[["Fajr","الفجر","🌅"],["Dhuhr","الظهر","☀️"],["Asr","العصر","🌤️"],["Maghrib","المغرب","🌇"],["Isha","العشاء","🌙"]];
+function timeDate(s){let [h,m]=s.split(":").map(Number),d=new Date();d.setHours(h,m,0,0);return d}
+function fmt(s){let [h,m]=s.split(":").map(Number),ap=h>=12?"م":"ص";return `${h%12||12}:${String(m).padStart(2,"0")} ${ap}`}
+async function loadTimes(){document.getElementById("nextName").textContent="جاري تحميل المواقيت...";try{let r=await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=5`);if(!r.ok)throw 0;let j=await r.json();times=j.data.timings;let box=document.getElementById("prayers");box.innerHTML="";prayers.forEach(([k,n,ico])=>{let el=document.createElement("div");el.className="prayer";el.dataset.key=k;el.innerHTML=`<span class="pname">${ico} ${n}</span><span class="ptime">${fmt(times[k])}</span>`;box.appendChild(el)});document.getElementById("nextHint").textContent=`${j.data.date.readable} · ${city}`;if(tick)clearInterval(tick);updateNext();tick=setInterval(updateNext,1000)}catch(e){document.getElementById("nextName").textContent="تعذر تحميل المواقيت";document.getElementById("nextHint").textContent="تحقق من الإنترنت واضغط تحديث."}}
+function updateNext(){if(!times.Fajr)return;let now=new Date(),next=null;for(let [k,n] of prayers){let d=timeDate(times[k]);if(d>now){next={k,n,d};break}}if(!next){let d=timeDate(times.Fajr);d.setDate(d.getDate()+1);next={k:"Fajr",n:"الفجر",d}}let ms=next.d-now,h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);document.getElementById("nextName").textContent=next.n;document.getElementById("countdown").textContent=[h,m,s].map(x=>String(x).padStart(2,"0")).join(":");document.querySelectorAll(".prayer").forEach(x=>x.classList.toggle("active",x.dataset.key===next.k))}
+document.getElementById("refresh").onclick=loadTimes;document.querySelector(".brand").onclick=()=>{let v=prompt("اكتب اسم المدينة بالإنجليزية:",city);if(v?.trim()){city=v.trim();loadTimes()}};loadTimes();
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab,.view").forEach(x=>x.classList.remove("on"));b.classList.add("on");document.getElementById(b.dataset.view).classList.add("on")});
+async function loadSurahs(){try{let r=await fetch("https://api.alquran.cloud/v1/surah");let j=await r.json();surahs=j.data;renderSurahs(surahs)}catch(e){document.getElementById("surahList").textContent="تعذر تحميل فهرس المصحف. تحقق من الإنترنت."}}
+function renderSurahs(arr){let list=document.getElementById("surahList");list.innerHTML="";arr.forEach(s=>{let b=document.createElement("button");b.className="surah";b.innerHTML=`<span><strong>${s.number}. ${s.name}</strong><br><small>${s.englishName} · ${s.numberOfAyahs} آية</small></span><span>❯</span>`;b.onclick=()=>openSurah(s.number);list.appendChild(b)})}
+document.getElementById("search").oninput=e=>renderSurahs(surahs.filter(s=>s.name.includes(e.target.value)||s.englishName.toLowerCase().includes(e.target.value.toLowerCase())));
+async function openSurah(n){document.getElementById("surahList").style.display="none";document.getElementById("search").style.display="none";document.getElementById("reader").style.display="block";document.getElementById("ayahs").textContent="جاري تحميل الآيات...";try{let r=await fetch(`https://api.alquran.cloud/v1/surah/${n}/quran-uthmani`),j=await r.json(),s=j.data;document.getElementById("surahTitle").textContent=s.name;document.getElementById("ayahs").innerHTML=s.ayahs.map(a=>`<span class="ayah">${a.text} <span class="num">${a.numberInSurah}</span></span>`).join(" ");let audio=await fetch(`https://api.alquran.cloud/v1/surah/${n}/ar.alafasy`);let aj=await audio.json();document.getElementById("recitation").src=aj.data.ayahs[0].audio; }catch(e){document.getElementById("ayahs").textContent="تعذر تحميل السورة. حاول مرة أخرى."}}
+document.getElementById("back").onclick=()=>{document.getElementById("reader").style.display="none";document.getElementById("surahList").style.display="block";document.getElementById("search").style.display="block"};
+loadSurahs();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>

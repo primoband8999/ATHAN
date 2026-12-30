@@ -1,0 +1,10 @@
+{
+  "name": "ATHAN - رفيقك إلى الصلاة",
+  "short_name": "ATHAN",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f0f6f0",
+  "theme_color": "#174b35",
+  "lang": "ar",
+  "dir": "rtl"
+}
